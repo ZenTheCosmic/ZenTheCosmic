@@ -25,7 +25,7 @@ client.once("ready", () => {
 client.on("guildMemberAdd", (member) => {
   console.log(`[JOIN] ${member.user.tag} joined`);
 
-  const channel = member.guild.channels.cache.get("");
+  const channel = member.guild.channels.cache.get("1496217722273665145");
   if (!channel) return console.log("[ERROR] Welcome channel not found");
 
   const embed = new EmbedBuilder()
@@ -69,7 +69,7 @@ client.on("guildMemberRemove", (member) => {
     .setDescription(
 `👋 Goodbye <@${member.id}>
 
-<@${member.id} >has left the **Zeraya Legacy Application Hub**.
+${member.user.username} has left the **Zeraya Legacy Application Hub**.
 
 We hope you had a great time with us.  
 You're always welcome to return anytime.
