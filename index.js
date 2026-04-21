@@ -20,13 +20,17 @@ client.once("ready", () => {
 });
 
 // =====================
-// WELCOME (UPDATED)
+// WELCOME (FIXED)
 // =====================
-client.on("guildMemberAdd", (member) => {
+client.on("guildMemberAdd", async (member) => {
   console.log(`[JOIN] ${member.user.tag} joined`);
 
   const channel = member.guild.channels.cache.get("1434403930653069430");
-  if (!channel) return console.log("[ERROR] Welcome channel not found");
+
+  if (!channel) {
+    console.log("[ERROR] Welcome channel not found or no access");
+    return;
+  }
 
   const embed = new EmbedBuilder()
     .setColor("#ff00e5")
@@ -58,17 +62,25 @@ You’ve entered the **Zeraya Legacy Application Hub** — complete your applica
     .setFooter({ text: `Member #${member.guild.memberCount}` })
     .setTimestamp();
 
-  channel.send({ embeds: [embed] });
+  try {
+    await channel.send({ embeds: [embed] });
+  } catch (err) {
+    console.log("[ERROR SENDING WELCOME]", err);
+  }
 });
 
 // =====================
-// LEAVE (UPDATED)
+// LEAVE (FIXED)
 // =====================
-client.on("guildMemberRemove", (member) => {
+client.on("guildMemberRemove", async (member) => {
   console.log(`[LEAVE] ${member.user.tag} left`);
 
   const channel = member.guild.channels.cache.get("1489566955290755203");
-  if (!channel) return console.log("[ERROR] Leave channel not found");
+
+  if (!channel) {
+    console.log("[ERROR] Leave channel not found or no access");
+    return;
+  }
 
   const embed = new EmbedBuilder()
     .setColor("#FF0000")
@@ -88,11 +100,15 @@ You're always welcome to return anytime.
     .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
     .setTimestamp();
 
-  channel.send({ embeds: [embed] });
+  try {
+    await channel.send({ embeds: [embed] });
+  } catch (err) {
+    console.log("[ERROR SENDING LEAVE]", err);
+  }
 });
 
 // =====================
-// EMBED COMMAND
+// EMBED COMMAND (UNCHANGED)
 // =====================
 client.on("messageCreate", async (message) => {
   if (!message.guild || message.author.bot) return;
