@@ -194,4 +194,4 @@ client.on("messageCreate", async (message) => {
 // =====================
 // LOGIN
 // =====================
-client.login(process.env.ZeTheCosmic_Bot);
+client.login(process.env.ZenTheCosmic_Bot);
