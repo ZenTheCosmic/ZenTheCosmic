@@ -20,77 +20,56 @@ client.once("ready", () => {
 });
 
 // =====================
-// WELCOME (FIXED)
+// WELCOME (WITH TIME)
 // =====================
-client.on("guildMemberAdd", async (member) => {
+client.on("guildMemberAdd", (member) => {
   console.log(`[JOIN] ${member.user.tag} joined`);
 
-  const channel = member.guild.channels.cache.get("1434403930653069430");
-
-  if (!channel) {
-    console.log("[ERROR] Welcome channel not found or no access");
-    return;
-  }
+  const channel = member.guild.channels.cache.get("");
+  if (!channel) return console.log("[ERROR] Welcome channel not found");
 
   const embed = new EmbedBuilder()
-    .setColor("#ff00e5")
+    .setColor("#ff00e9")
     .setTitle(`🎉 Welcome to ${member.guild.name}!`)
     .setDescription(
 `Welcome <@${member.id}>!
 
 You’ve entered the **Zeraya Legacy Application Hub** — complete your application to be considered for the main server.
 
-━━━━━━━━━━━━━━━━━━━━━━
-
 📌 **Getting Started**
 • Read the rules in <#1496076944704405555>  
 • Complete the whitelist application  
 • Stay active and respectful  
-
-━━━━━━━━━━━━━━━━━━━━━━
 
 🌟 **Community Guidelines**
 • Respect everyone  
 • No toxicity or drama  
 • Follow all server rules  
 
-━━━━━━━━━━━━━━━━━━━━━━
-
-📬 Complete your application to get access to the main server.`
-    )
+📬 Complete your application to get access to the main server.`    )
     .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
     .setFooter({ text: `Member #${member.guild.memberCount}` })
     .setTimestamp();
 
-  try {
-    await channel.send({ embeds: [embed] });
-  } catch (err) {
-    console.log("[ERROR SENDING WELCOME]", err);
-  }
+  channel.send({ embeds: [embed] });
 });
 
 // =====================
-// LEAVE (FIXED)
+// LEAVE (WITH TIME)
 // =====================
-client.on("guildMemberRemove", async (member) => {
+client.on("guildMemberRemove", (member) => {
   console.log(`[LEAVE] ${member.user.tag} left`);
 
   const channel = member.guild.channels.cache.get("1489566955290755203");
-
-  if (!channel) {
-    console.log("[ERROR] Leave channel not found or no access");
-    return;
-  }
+  if (!channel) return console.log("[ERROR] Leave channel not found");
 
   const embed = new EmbedBuilder()
-    .setColor("#FF0000")
+    .setColor("#81058D")
     .setTitle(`👋 Goodbye from ${member.guild.name}`)
     .setDescription(
 `👋 Goodbye <@${member.id}>
 
-${member.user.username} has left the **Zeraya Legacy Application Hub**.
-
-━━━━━━━━━━━━━━━━━━━━━━
+<@${member.id} >has left the **Zeraya Legacy Application Hub**.
 
 We hope you had a great time with us.  
 You're always welcome to return anytime.
@@ -100,15 +79,32 @@ You're always welcome to return anytime.
     .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
     .setTimestamp();
 
-  try {
-    await channel.send({ embeds: [embed] });
-  } catch (err) {
-    console.log("[ERROR SENDING LEAVE]", err);
-  }
+  channel.send({ embeds: [embed] });
 });
 
 // =====================
-// EMBED COMMAND (UNCHANGED)
+// BAN (WITH TIME)
+// =====================
+client.on("guildBanAdd", (ban) => {
+  console.log(`[BAN] ${ban.user.tag} was banned`);
+
+  const channel = ban.guild.channels.cache.get("1489567134521753761");
+  if (!channel) return console.log("[ERROR] Ban channel not found");
+
+  const embed = new EmbedBuilder()
+    .setColor("#FF0000")
+    .setTitle("🚫 User Banned")
+    .setDescription(
+`<@${ban.user.id}> has been permanently removed from **${ban.guild.name}**.`
+    )
+    .setThumbnail(ban.user.displayAvatarURL({ dynamic: true }))
+    .setTimestamp();
+
+  channel.send({ embeds: [embed] });
+});
+
+// =====================
+//EMBED COMMAND
 // =====================
 client.on("messageCreate", async (message) => {
   if (!message.guild || message.author.bot) return;
@@ -128,6 +124,7 @@ client.on("messageCreate", async (message) => {
   let thumbnail, image;
   let footerText, footerIcon;
 
+  // BASE
   if (args[0]?.startsWith("#")) {
     color = args[0];
     title = args[1];
@@ -137,6 +134,7 @@ client.on("messageCreate", async (message) => {
     description = args[1];
   }
 
+  // OPTIONS
   args.forEach(arg => {
     const lower = arg.toLowerCase();
 
@@ -196,4 +194,4 @@ client.on("messageCreate", async (message) => {
 // =====================
 // LOGIN
 // =====================
-client.login(process.env.ZenTheCosmic_Bot);
+client.login(process.env.ZeTheCosmic_Bot);
