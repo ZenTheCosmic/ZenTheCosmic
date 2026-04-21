@@ -60,7 +60,7 @@ You’ve entered the **Zeraya Legacy Application Hub** — complete your applica
 client.on("guildMemberRemove", (member) => {
   console.log(`[LEAVE] ${member.user.tag} left`);
 
-  const channel = member.guild.channels.cache.get("1489566955290755203");
+  const channel = member.guild.channels.cache.get("1496216246796947497");
   if (!channel) return console.log("[ERROR] Leave channel not found");
 
   const embed = new EmbedBuilder()
