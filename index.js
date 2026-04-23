@@ -46,7 +46,7 @@ You’ve entered the **Zeraya Legacy Application Hub** — complete your applica
 • No toxicity or drama  
 • Follow all server rules  
 
-📬 Complete your application to get access to the main server.`    )
+📬 Complete your application to get access to the main server.`)
     .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
     .setFooter({ text: `Member #${member.guild.memberCount}` })
     .setTimestamp();
@@ -74,8 +74,7 @@ ${member.user.username} has left the **Zeraya Legacy Application Hub**.
 We hope you had a great time with us.  
 You're always welcome to return anytime.
 
-🚀 Stay safe and keep building your journey.`
-    )
+🚀 Stay safe and keep building your journey.`)
     .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
     .setTimestamp();
 
@@ -95,8 +94,7 @@ client.on("guildBanAdd", (ban) => {
     .setColor("#FF0000")
     .setTitle("🚫 User Banned")
     .setDescription(
-`<@${ban.user.id}> has been permanently removed from **${ban.guild.name}**.`
-    )
+`<@${ban.user.id}> has been permanently removed from **${ban.guild.name}**.`)
     .setThumbnail(ban.user.displayAvatarURL({ dynamic: true }))
     .setTimestamp();
 
@@ -104,7 +102,7 @@ client.on("guildBanAdd", (ban) => {
 });
 
 // =====================
-//EMBED COMMAND
+// EMBED COMMAND (UPGRADED)
 // =====================
 client.on("messageCreate", async (message) => {
   if (!message.guild || message.author.bot) return;
@@ -114,6 +112,10 @@ client.on("messageCreate", async (message) => {
   console.log(`[COMMAND] ${message.author.tag}: ${message.content}`);
 
   let content = message.content.slice(7).trim();
+
+  // ✅ NEW: Detect mentioned user
+  const mentionedUser = message.mentions.users.first() || message.author;
+
   const args = content.split("|").map(a => a.trim());
 
   let color = "#480FB4";
@@ -132,6 +134,13 @@ client.on("messageCreate", async (message) => {
   } else {
     title = args[0];
     description = args[1];
+  }
+
+  // ✅ NEW: Replace custom variables
+  if (description) {
+    description = description
+      .replace(/{user\.mention}/g, `<@${mentionedUser.id}>`)
+      .replace(/{user\.avatar}/g, mentionedUser.displayAvatarURL({ dynamic: true }));
   }
 
   // OPTIONS
@@ -168,7 +177,15 @@ client.on("messageCreate", async (message) => {
     });
   }
 
-  if (thumbnail) embed.setThumbnail(thumbnail);
+  // ✅ NEW: Smart thumbnail handling
+  if (thumbnail) {
+    if (thumbnail === "{user.avatar}") {
+      embed.setThumbnail(mentionedUser.displayAvatarURL({ dynamic: true }));
+    } else {
+      embed.setThumbnail(thumbnail);
+    }
+  }
+
   if (image) embed.setImage(image);
 
   if (footerText) {
