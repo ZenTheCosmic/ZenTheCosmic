@@ -38,7 +38,7 @@ You’ve entered the **Zeraya Legacy Application Hub** — complete your applica
 
 📌 **Getting Started**
 • Read the rules in <#1496076944704405555>  
-• Complete the whitelist application  
+• Complete the whitelist application <#1496076944704405557>
 • Stay active and respectful  
 
 🌟 **Community Guidelines**
